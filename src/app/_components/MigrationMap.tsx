@@ -26,7 +26,7 @@ export function MigrationMap() {
           The name on the map
         </h2>
         <p className="text-gray-300 text-lg leading-relaxed">
-          Scroll to follow the two waves described above. The arcs are schematic, not documented journeys. Cronmiller families came at different times from different German regions, and there is no single Cronmiller immigration.
+          Follow the two waves described above. The arcs are schematic, not documented journeys. Cronmiller families came at different times from different German regions, and there is no single Cronmiller immigration.
         </p>
       </div>
 
