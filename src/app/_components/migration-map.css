@@ -128,8 +128,11 @@
   .mm__stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Scroll mode: the track is tall, the stage pins, captions crossfade in the same cell. */
-@media (prefers-reduced-motion: no-preference) {
+/* Scroll mode: the track is tall, the stage pins, captions crossfade in the same cell.
+ * Below 25rem of height (a phone in landscape, for example) the map and captions
+ * cannot share one screen, so the static fully-drawn list is used instead.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-height: 25rem) {
   .mm[data-scrub] .mm__track { height: 420vh; }
 
   .mm[data-scrub] .mm__stage {
@@ -144,8 +147,13 @@
     width: min(100%, calc((100svh - 14rem) * 1000 / 520));
   }
 
+  /* Keep a height-aware cap at the narrow breakpoint so a 100% width does not
+   * overflow the sticky stage on short landscape phones.
+   */
   @media (max-width: 640px) {
-    .mm[data-scrub] .mm__svg { width: 100%; }
+    .mm[data-scrub] .mm__svg {
+      width: min(100%, calc((100svh - 14rem) * 1.55));
+    }
   }
 
   .mm[data-scrub] .mm__stops {
