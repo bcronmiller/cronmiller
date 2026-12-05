@@ -3,149 +3,111 @@ import Image from 'next/image';
 export default function Home() {
   return (
     <div className="container mx-auto px-4 py-12">
-      {/* Hero Section */}
       <div className="text-center mb-16">
         <div className="mb-12 flex justify-center">
           <Image
             src="/images/cronmiller-crest.png"
-            alt="Cronmiller Family Crest"
+            alt="The Cronmiller name"
             width={256}
             height={256}
             className="transform hover:scale-105 transition duration-300"
           />
         </div>
         <h1 className="text-4xl font-bold mb-8 text-gray-100">
-          The Cronmiller Name: Origins and History
+          The Cronmiller Name
         </h1>
       </div>
 
-      {/* Overview Section */}
       <section className="bg-gray-800/50 backdrop-blur-sm rounded-lg shadow-xl p-8 mb-8 border border-gray-700">
-        <h2 className="text-2xl font-bold mb-4 text-gray-100">Overview of the Surname</h2>
+        <p className="text-gray-300 text-lg leading-relaxed">
+          This page is for everyone who bears the name Cronmiller — and the German and American spellings that go with it. Families arrived at different times, from different places. Sharing the name does not mean you are related.
+        </p>
+      </section>
+
+      <section className="bg-gray-800/50 backdrop-blur-sm rounded-lg shadow-xl p-8 mb-8 border border-gray-700">
+        <h2 className="text-2xl font-bold mb-4 text-gray-100">What the name means</h2>
         <p className="text-gray-300 text-lg leading-relaxed mb-4">
-          Like many surnames of Germanic origin, <em>Cronmiller</em> (also found as <em>Cronemiller</em>,
-          <em>Kronmüller</em>, <em>Kronmiller</em>, <em>Gronmüller</em>, etc.) likely began as a descriptive 
-          or occupational surname. In German, the word <em>Müller</em> (spelled <em>Mueller</em> or <em>Muller</em> 
-          in anglicized form) simply means &quot;miller&quot;—i.e., one who operates or works at a mill.
+          The second half is certain. German <em>Müller</em> means miller: a person who works a mill. It is Germany&apos;s most common surname.
+        </p>
+        <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          American <em>Cronmiller</em>, <em>Cronemiller</em>, <em>Crownmiller</em>, and <em>Kronmiller</em> are forms of German <em>Kronmüller</em> (and, in some families, of <em>Gronmüller</em> or <em>Cronmüller</em>). The <em>Dictionary of American Family Names</em> (2nd edition, 2022) treats <em>Kronmiller</em> as an Americanized form of <em>Kronmüller</em>, and explains that name in two ways, both plausible:
+        </p>
+        <ol className="list-decimal pl-6 space-y-2 text-gray-300 text-lg mb-4">
+          <li>A habitational name — someone from a place or mill called <em>Kronmühle</em>. Several such places are recorded in Bavaria and Baden-Württemberg.</li>
+          <li>A distinguishing name — because so many people were called Müller, a family might be known by the particular mill they worked, the <em>Kronmühle</em>, or by another local marker.</li>
+        </ol>
+        <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          What the <em>Kron-</em> in that mill name meant is less certain. It is often read as <em>Krone</em>, &quot;crown,&quot; as in a mill or inn named for a crown sign. That is a reasonable reading of the place-name, not a proven story for every family.
+        </p>
+        <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          A separate, uncommon German surname, <em>Kornmüller</em>, means &quot;grain miller.&quot; The standard dictionaries treat it as its own name, not as the source of Cronmiller.
         </p>
         <p className="text-gray-300 text-lg leading-relaxed">
-          Over time, families bearing the name might have spelled it according to local dialects, regional orthography, 
-          or later Anglicization (especially after immigration to the United States). The variation in prefixes (Cron–, Kron–, Gron–) 
-          suggests either a dialect or an earlier form that shifted over centuries.
+          <em>Gronmüller</em> is another German form. It may be connected to <em>Grün</em>, &quot;green&quot; (there is a rarer surname <em>Grünmüller</em>), or to a place or mill whose name began with <em>Gron-</em>. That is not settled. The Dutch city is Groningen, not &quot;Gronigen,&quot; and there is no evidence it gave rise to the surname.
         </p>
       </section>
 
-      {/* Origins of the Name Section */}
       <section className="bg-gray-800/50 backdrop-blur-sm rounded-lg shadow-xl p-8 mb-8 border border-gray-700">
-        <h2 className="text-2xl font-bold mb-4 text-gray-100">Origins of the Name</h2>
-        <div className="mb-8">
-          <h3 className="text-xl font-semibold mb-3 text-gray-100">Occupational Origin: Müller (&quot;Miller&quot;)</h3>
-          <ul className="list-disc pl-6 space-y-2 text-gray-300 text-lg">
-            <li>The core of all these variants is <em>Müller</em>, Germany&apos;s most common surname.</li>
-            <li>In the Middle Ages (1300s–1500s), as surnames became standardized, many families took or were given the name indicating their trade.</li>
-            <li>Thus, <em>Müller</em> lines can often be traced in local parish or civic records back to the 15th or 16th centuries (and in rare cases, earlier).</li>
-          </ul>
-        </div>
-        <div className="mb-8">
-          <h3 className="text-xl font-semibold mb-3 text-gray-100">The Prefix Variations</h3>
-          <div className="space-y-4">
-            <div>
-              <h4 className="font-semibold text-gray-100 mb-2">Kron– or Cron– from &quot;Krone&quot; (Crown)</h4>
-              <p className="text-gray-300 text-lg">
-                The German word <em>Krone</em> means &quot;crown.&quot; A family might have adopted (or been assigned)
-                <em>Kron-Müller</em> to denote &quot;the miller by the crown&quot; (perhaps referring to a mill 
-                located near an inn called <em>Zur Krone</em> [&quot;At the Crown&quot;] or near a place whose 
-                emblem was a crown).
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-100 mb-2">Korn– vs. Kron–</h4>
-              <p className="text-gray-300 text-lg">
-                In some dialects, <em>Korn</em> (&quot;grain&quot;) and <em>Kron</em> (&quot;crown&quot;) can sound similar. 
-                One hypothesis is that <em>Cron–</em> might be an older or dialect spelling of <em>Korn</em>, 
-                leading to &quot;grain miller.&quot;
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-gray-100 mb-2">Gron– Variation</h4>
-              <p className="text-gray-300 text-lg">
-                Sometimes &quot;Gron–&quot; might derive from <em>grün</em> (green) in dialect, or from a toponym 
-                (e.g., <em>Gronau</em>, <em>Gronigen</em>, etc.).
-              </p>
-            </div>
-          </div>
-        </div>
+        <h2 className="text-2xl font-bold mb-4 text-gray-100">Spellings, and where they cluster</h2>
+        <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          You will also see <em>Cronmuller</em>, <em>Kronmueller</em>, and <em>Kronmuller</em>, usually the same names written without an umlaut.
+        </p>
+        <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          In Germany today, <em>Kronmüller</em> is a southwestern name. About four-fifths of the people who bear it live in Baden-Württemberg, with a smaller share in Bavaria. That matches the recorded <em>Kronmühle</em> places in those states.
+        </p>
+        <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          In the United States, the 2020 Census counted 262 people named Kronmiller and 226 named Cronmiller. <em>Cronemiller</em> and <em>Crownmiller</em> are rarer still — too uncommon to appear in the Census list of surnames with 100 or more bearers. Other compilations place most Cronemillers in Minnesota and Oregon, and the handful of Crownmillers, historically, in Pennsylvania. Cronmiller also appears in Canada.
+        </p>
+        <p className="text-gray-300 text-lg leading-relaxed">
+          Within a family, one spelling often settled in after arrival, through the family&apos;s own use and through clerks writing what they heard.
+        </p>
       </section>
 
-      {/* Historical Timeline */}
       <section className="bg-gray-800/50 backdrop-blur-sm rounded-lg shadow-xl p-8 mb-8 border border-gray-700">
-        <h2 className="text-2xl font-bold mb-6 text-gray-100">Historical Timeline</h2>
-        <div className="relative border-l-4 border-blue-600 pl-6">
-          {/* Medieval Roots */}
-          <div className="mb-8">
-            <h3 className="text-xl font-semibold text-gray-100">Medieval Roots and the Evolution of Surnames</h3>
-            <p className="text-gray-300 text-lg">
-              <strong>13th–15th Centuries:</strong> While many families in German-speaking lands adopted surnames in the late Middle Ages (1300s–1400s), some localities or social groups began doing so slightly earlier or later. 
-              Occupational names (like Müller) were among the most widespread because many people were designated by their trade or craft.
-            </p>
-            <p className="text-gray-300 text-lg">
-              <strong>15th–16th Centuries:</strong> Regional dialects and inconsistent spelling conventions caused variations such as Kronmüller, Cronmüller, or Gronmüller. These variations might reflect the place a family lived (for instance, near a mill called Krone, &quot;crown&quot;) or the preference of local scribes who wrote the name as they heard it.
-            </p>
-          </div>
-
-          {/* Early Modern Period */}
-          <div className="mb-8">
-            <h3 className="text-xl font-semibold text-gray-100">Early Modern Period Developments</h3>
-            <p className="text-gray-300 text-lg">
-              <strong>16th–17th Centuries:</strong> Central Europe, especially the Holy Roman Empire, was fragmented into numerous states and principalities. Record-keeping varied from region to region. Church registers (baptism, marriage, burial) began in some areas in the 1500s or early 1600s—this can be a key time to find your family name in written form.
-            </p>
-            <p className="text-gray-300 text-lg">
-              Wars (like the Thirty Years&apos; War, 1618–1648) devastated large parts of Germany and sometimes forced families to relocate, which could lead to new name variants in new regions.
-            </p>
-            <p className="text-gray-300 text-lg">
-              <strong>Guilds and Milling:</strong> Millers often belonged to trade guilds, which kept member records. These guild documents (where surviving) can date back to the 1500s or 1600s. You might see Kronmüller/Cronmüller in guild rosters or tax rolls.
-            </p>
-          </div>
-
-          {/* Migration to America */}
-          <div className="mb-8">
-            <h3 className="text-xl font-semibold text-gray-100">Migration to America: 1700s–1800s</h3>
-            <p className="text-gray-300 text-lg">
-              <strong>18th Century (1700s):</strong> Significant waves of German-speaking immigrants—often called &quot;Palatines&quot; generically—arrived in British North America. Pennsylvania, and specifically Philadelphia, was the main entry point for many. The Pennsylvania &quot;Dutch&quot; (a corruption of &quot;Deutsch&quot;) community included immigrants from other German states.
-            </p>
-            <p className="text-gray-300 text-lg">
-              Names were often written down by port officials and thus became &quot;frozen&quot; in Anglicized forms—e.g., Kronmüller to Cronmiller or Crownmiller.
-            </p>
-            <p className="text-gray-300 text-lg">
-              <strong>19th Century (1800s):</strong> Economic hardship, political upheaval, and cheap land in the U.S. encouraged migration, solidifying &quot;Cronmiller&quot; as a durable form of the name in records.
-            </p>
-          </div>
-
-          {/* Modern Era */}
-          <div>
-            <h3 className="text-xl font-semibold text-gray-100">Modern Era</h3>
-            <p className="text-gray-300 text-lg">
-              <strong>20th Century to Present:</strong> More uniform record-keeping introduced in the 19th and early 20th centuries made the name consistently spelled within local and family lines.
-            </p>
-          </div>
-        </div>
+        <h2 className="text-2xl font-bold mb-4 text-gray-100">Coming to America</h2>
+        <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          German-speaking families came in more than one wave. In the 1700s, immigrants often called Palatines entered mainly through Philadelphia and settled in Pennsylvania and nearby colonies. In the 1800s a much larger migration — driven by hardship, political upheaval, and the chance of land — brought German families to the United States and Canada.
+        </p>
+        <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          Cronmiller families took part in these movements at different times and from different German regions. There is no single Cronmiller immigration.
+        </p>
+        <p className="text-gray-300 text-lg leading-relaxed">
+          A word about names at the port: United States officials did not assign new surnames to arrivals. Passenger lists were drawn up where the ticket was bought, at the port of departure, and inspectors checked those lists. Spellings changed because families adapted the name, because clerks wrote what they heard, and because the umlaut in <em>Müller</em> was dropped or rewritten as Mueller, Muller, or Miller. The idea that a clerk at Ellis Island or an earlier port gave a family a new name and froze it is a myth.
+        </p>
       </section>
 
-      {/* Call to Action */}
       <section className="bg-gray-800/50 backdrop-blur-sm rounded-lg shadow-xl p-8 border border-gray-700">
-        <h2 className="text-2xl font-bold mb-4 text-gray-100">Are You a Cronmiller?</h2>
+        <h2 className="text-2xl font-bold mb-4 text-gray-100">Researching your Cronmiller line</h2>
         <p className="text-gray-300 text-lg leading-relaxed mb-4">
-          If you share this surname or have information about its history, we&apos;d love to hear from you. 
-          Your story could help us better understand the rich history of the Cronmiller name.
+          Start with the spelling your family uses, then search the German forms too — <em>Kronmüller</em>, <em>Gronmüller</em>, <em>Cronmüller</em>, and the same names without umlauts.
+        </p>
+        <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          These sources are a good place to begin:
+        </p>
+        <ul className="list-disc pl-6 space-y-2 text-gray-300 text-lg mb-4">
+          <li>
+            <a href="https://www.familysearch.org/" className="text-blue-400 hover:text-blue-300 underline">FamilySearch</a> — a free catalog and indexed collections of church, civil, census, and immigration records.
+          </li>
+          <li>
+            <a href="https://data.matricula-online.eu/" className="text-blue-400 hover:text-blue-300 underline">Matricula Online</a> — free images of many Catholic parish books in German-speaking Europe.
+          </li>
+          <li>
+            <a href="https://www.archion.de/" className="text-blue-400 hover:text-blue-300 underline">Archion</a> — Protestant church books; this one is a paid site.
+          </li>
+          <li>
+            Hamburg and Bremen passenger lists, and the <a href="https://heritage.statueofliberty.org/" className="text-blue-400 hover:text-blue-300 underline">Ellis Island / Castle Garden arrival records</a> — the lists themselves were prepared at the port of departure.
+          </li>
+          <li>
+            <a href="https://www.findagrave.com/" className="text-blue-400 hover:text-blue-300 underline">Find a Grave</a> — tombstone photographs and memorials, useful once you have a place and a generation, and always worth checking against the stone or a civil record.
+          </li>
+        </ul>
+        <p className="text-gray-300 text-lg leading-relaxed mb-4">
+          One family&apos;s stories, written from its own documents, are at{' '}
+          <a href="https://blog.cronmiller.net/" className="text-blue-400 hover:text-blue-300 underline">blog.cronmiller.net</a>.
         </p>
         <p className="text-gray-300 text-lg leading-relaxed">
-          Drop us a line at{' '}
-          <a 
-            href="mailto:hello@cronmiller.net" 
-            className="text-blue-400 hover:text-blue-300 underline"
-          >
-            hello@cronmiller.net
-          </a>
+          If you are researching the name, or have a record or a story to share, write to{' '}
+          <a href="mailto:hello@cronmiller.net" className="text-blue-400 hover:text-blue-300 underline">hello@cronmiller.net</a>.
         </p>
       </section>
     </div>
