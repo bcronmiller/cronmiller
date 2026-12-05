@@ -1,0 +1,176 @@
+/*
+ * Migration map. Progress is one number, --p (0 to 1), read by every part of the map.
+ * - Default (no JS, reduced motion): --p is 1. The map is fully drawn and the stops are a plain list.
+ * - Scroll mode: ScrollScrub sets data-scrub on the section. "css" uses a scroll-driven animation
+ *   of --p on the track; "js" is the same thing driven from requestAnimationFrame for browsers
+ *   without animation-timeline.
+ */
+@property --p {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+@keyframes mm-progress {
+  from { --p: 0; }
+  to { --p: 1; }
+}
+
+.mm {
+  --gold: #d6b25e;
+  --steel: #9ca3af;
+  background: none;
+  border: 0;
+  backdrop-filter: none;
+  margin-bottom: 2rem;
+}
+
+.mm__intro {
+  margin-bottom: 1.5rem;
+}
+
+.mm__stage {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.mm__svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 520;
+  border: 1px solid rgb(55 65 81);
+  border-radius: 0.5rem;
+  background: rgb(17 24 39 / 0.7);
+}
+
+.mm__graticule {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.06;
+  stroke-width: 1;
+}
+
+.mm__land {
+  fill: rgb(55 65 81 / 0.75);
+}
+
+.mm__arc {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: butt;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - clamp(0, (var(--p) - var(--from)) / var(--span), 1));
+}
+
+.mm__arc--1700s { stroke: var(--gold); }
+.mm__arc--1800s { stroke: var(--steel); }
+
+.mm__dot {
+  stroke: #111827;
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: clamp(0, (var(--p) - var(--at)) * 14, 1);
+  scale: calc(0.5 + 0.5 * clamp(0, (var(--p) - var(--at)) * 14, 1));
+}
+
+.mm__dot--kronmuhle,
+.mm__dot--philadelphia { fill: var(--gold); }
+.mm__dot--hamburg-bremen,
+.mm__dot--new-york { fill: var(--steel); }
+
+.mm__stops {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mm__stop {
+  padding: 1rem 1.25rem;
+  border: 1px solid rgb(55 65 81);
+  border-radius: 0.5rem;
+  background: rgb(31 41 55 / 0.6);
+}
+
+.mm__stop-label {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  color: #9ca3af;
+}
+
+.mm__stop--philadelphia .mm__stop-label { color: var(--gold); }
+.mm__stop--hamburg-bremen .mm__stop-label,
+.mm__stop--new-york .mm__stop-label { color: var(--steel); }
+
+.mm__stop-title {
+  margin: 0 0 0.375rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.mm__stop-body {
+  margin: 0;
+  color: #d1d5db;
+  line-height: 1.55;
+}
+
+/* Narrow screens crop the empty ocean edges of the map so the route stays legible. */
+@media (max-width: 640px) {
+  .mm__svg { aspect-ratio: 1.55; }
+}
+
+@media (min-width: 768px) {
+  .mm__stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Scroll mode: the track is tall, the stage pins, captions crossfade in the same cell. */
+@media (prefers-reduced-motion: no-preference) {
+  .mm[data-scrub] .mm__track { height: 420vh; }
+
+  .mm[data-scrub] .mm__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    align-content: center;
+    padding-block: 1rem;
+  }
+
+  .mm[data-scrub] .mm__svg {
+    width: min(100%, calc((100svh - 14rem) * 1000 / 520));
+  }
+
+  @media (max-width: 640px) {
+    .mm[data-scrub] .mm__svg { width: 100%; }
+  }
+
+  .mm[data-scrub] .mm__stops {
+    grid-template-columns: minmax(0, 40rem);
+    justify-content: center;
+    gap: 0;
+  }
+
+  .mm[data-scrub] .mm__stop {
+    grid-area: 1 / 1;
+    opacity: calc(
+      clamp(0, (var(--p) - var(--at)) * 16, 1) * (1 - clamp(0, (var(--p) - var(--until)) * 16, 1))
+    );
+    translate: 0 calc((1 - clamp(0, (var(--p) - var(--at)) * 16, 1)) * 12px);
+  }
+
+  /* Pin 100% of the track minus one screen: the span where the stage is stuck. */
+  .mm[data-scrub='css'] .mm__track {
+    animation: mm-progress auto linear both;
+    animation-timeline: view();
+    animation-range: cover 100svh cover calc(100% - 100svh);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #d6b25e;
+  outline-offset: 3px;
+}
