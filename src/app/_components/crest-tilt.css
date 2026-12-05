@@ -1,0 +1,71 @@
+/*
+ * Tilting crest. Only transform and opacity change. The tilt layer is written
+ * from CrestTilt.tsx (pointer or phone orientation); idle mode is CSS only.
+ */
+.crest {
+  position: relative;
+  width: 256px;
+  max-width: 100%;
+  perspective: 900px;
+}
+
+.crest__tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.crest[data-mode='pointer'] .crest__tilt,
+.crest[data-mode='orientation'] .crest__tilt {
+  will-change: transform;
+}
+
+.crest__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The sheen is clipped to the crest's own silhouette using its alpha channel. */
+.crest__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  -webkit-mask: url('/images/cronmiller-crest.png') center / 100% 100% no-repeat;
+  mask: url('/images/cronmiller-crest.png') center / 100% 100% no-repeat;
+  overflow: hidden;
+}
+
+.crest__light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgb(255 248 225 / 1) 0,
+    rgb(255 248 225 / 0.6) 24%,
+    rgb(255 248 225 / 0) 56%
+  );
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crest[data-mode='idle'] .crest__tilt {
+    animation: crest-idle-tilt 14s ease-in-out infinite;
+  }
+
+  .crest[data-mode='idle'] .crest__light {
+    animation: crest-idle-light 14s ease-in-out infinite;
+  }
+}
+
+@keyframes crest-idle-tilt {
+  0%, 100% { transform: perspective(900px) rotateX(2deg) rotateY(-5deg); }
+  50% { transform: perspective(900px) rotateX(-2deg) rotateY(5deg); }
+}
+
+@keyframes crest-idle-light {
+  0%, 100% { transform: translate3d(-45%, -20%, 0); opacity: 0.35; }
+  50% { transform: translate3d(45%, 20%, 0); opacity: 0.7; }
+}

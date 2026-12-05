@@ -1,17 +1,12 @@
-import Image from 'next/image';
+import { CrestTilt } from './_components/CrestTilt';
+import { MigrationMap } from './_components/MigrationMap';
 
 export default function Home() {
   return (
     <div className="container mx-auto px-4 py-12">
       <div className="text-center mb-16">
         <div className="mb-12 flex justify-center">
-          <Image
-            src="/images/cronmiller-crest.png"
-            alt="The Cronmiller name"
-            width={256}
-            height={256}
-            className="transform hover:scale-105 transition duration-300"
-          />
+          <CrestTilt />
         </div>
         <h1 className="text-4xl font-bold mb-8 text-gray-100">
           The Cronmiller Name
@@ -75,6 +70,8 @@ export default function Home() {
           A word about names at the port: United States officials did not assign new surnames to arrivals. Passenger lists were drawn up where the ticket was bought, at the port of departure, and inspectors checked those lists. Spellings changed because families adapted the name, because clerks wrote what they heard, and because the umlaut in <em>Müller</em> was dropped or rewritten as Mueller, Muller, or Miller. The idea that a clerk at Ellis Island or an earlier port gave a family a new name and froze it is a myth.
         </p>
       </section>
+
+      <MigrationMap />
 
       <section className="bg-gray-800/50 backdrop-blur-sm rounded-lg shadow-xl p-8 border border-gray-700">
         <h2 className="text-2xl font-bold mb-4 text-gray-100">Researching your Cronmiller line</h2>
