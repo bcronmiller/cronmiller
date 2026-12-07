@@ -98,10 +98,6 @@ export default function Home() {
             <a href="https://www.findagrave.com/" className="text-blue-400 hover:text-blue-300 underline">Find a Grave</a> — tombstone photographs and memorials, useful once you have a place and a generation, and always worth checking against the stone or a civil record.
           </li>
         </ul>
-        <p className="text-gray-300 text-lg leading-relaxed mb-4">
-          One family&apos;s stories, written from its own documents, are at{' '}
-          <a href="https://blog.cronmiller.net/" className="text-blue-400 hover:text-blue-300 underline">blog.cronmiller.net</a>.
-        </p>
         <p className="text-gray-300 text-lg leading-relaxed">
           If you are researching the name, or have a record or a story to share, write to{' '}
           <a href="mailto:hello@cronmiller.net" className="text-blue-400 hover:text-blue-300 underline">hello@cronmiller.net</a>.
